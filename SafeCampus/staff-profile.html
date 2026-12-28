@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ed" />
+    <title>Staff profile · SafeCampus</title>
+    <meta name="description" content="Local staff account and student-record tools for the SafeCampus development prototype. Test information only." />
+    <!-- Replace localhost Open Graph URLs with approved production HTTPS URLs before launch. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SafeCampus" />
+    <meta property="og:locale" content="en_NG" />
+    <meta property="og:title" content="Staff profile · SafeCampus" />
+    <meta property="og:description" content="Local staff account and student-record tools for the SafeCampus development prototype. Test information only." />
+    <meta property="og:url" content="http://localhost/SafeCampus/staff-profile.html" />
+    <meta property="og:image" content="http://localhost/SafeCampus/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SafeCampus at Fountain University Osogbo: reporting, tracking, and support" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Staff profile · SafeCampus" />
+    <meta name="twitter:description" content="Local staff account and student-record tools for the SafeCampus development prototype. Test information only." />
+    <meta name="twitter:image" content="http://localhost/SafeCampus/social-preview.png" />
+    <meta name="twitter:image:alt" content="SafeCampus at Fountain University Osogbo: reporting, tracking, and support" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="staff-profile">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="SafeCampus home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span><b>SafeCampus</b><small>FOUNTAIN UNIVERSITY OSOGBO</small></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        Menu
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="report.html" data-nav="report">Report an incident</a>
+        <a href="track.html" data-nav="track">Track a report</a>
+        <a href="support.html" data-nav="support">Get support</a>
+        <a href="staff.html" data-nav="staff">Staff portal</a>
+        <a
+          id="staff-student-records-link"
+          href="staff-profile.html#student-records"
+          data-nav="student-records"
+          hidden
+          >Student records</a
+        >
+        <a
+          id="staff-profile-link"
+          href="staff-profile.html"
+          data-nav="staff-profile"
+          hidden
+          >Staff profile</a
+        >
+        <button id="staff-logout" class="nav-logout" type="button" hidden>
+          Sign out
+        </button>
+      </nav>
+    </header>
+    <main class="staff-main wrap">
+      <section id="staff-profile-loading" class="case-panel staff-profile-state">
+        <p class="eyebrow">Staff account</p>
+        <h1>Loading your profile...</h1>
+      </section>
+      <section id="staff-profile-guest" class="case-panel staff-profile-state" hidden>
+        <p class="eyebrow">Staff account</p>
+        <h1>Sign in to view your <em>profile.</em></h1>
+        <p id="staff-profile-message">
+          Your staff profile is available after signing in to the local staff
+          portal.
+        </p>
+        <a class="button button-primary" href="staff.html">Go to staff sign in</a>
+      </section>
+      <section id="staff-profile-content" hidden>
+        <div class="staff-heading">
+          <div>
+            <p class="eyebrow">Fountain University Osogbo · Staff account</p>
+            <h1>Staff <em>profile.</em></h1>
+            <p>Your local SafeCampus staff account and portal access.</p>
+          </div>
+          <span class="staff-badge">SIGNED IN</span>
+        </div>
+        <article class="case-panel staff-profile-card">
+          <div class="staff-profile-identity">
+            <div id="staff-profile-avatar" class="staff-profile-avatar" aria-hidden="true">
+              S
+            </div>
+            <div>
+              <p class="eyebrow">Signed-in account</p>
+              <h2 id="staff-profile-username">Staff member</h2>
+              <p>Local staff account</p>
+            </div>
+          </div>
+          <dl class="staff-profile-details">
+            <div>
+              <dt>Username</dt>
+              <dd id="staff-profile-username-detail"></dd>
+            </div>
+            <div>
+              <dt>Access level</dt>
+              <dd>Staff report reviewer</dd>
+            </div>
+            <div>
+              <dt>Portal</dt>
+              <dd>Local SafeCampus development server</dd>
+            </div>
+          </dl>
+          <p class="staff-warning">
+            This page displays the signed-in username only. Staff name,
+            department, and contact details are not configured in this local
+            version. Admin passwords are stored as salted hashes and cannot be
+            viewed here.
+          </p>
+          <a class="button button-primary" href="staff.html">Open report queue</a>
+        </article>
+        <section
+          id="student-records"
+          class="case-panel staff-admin-management staff-student-management"
+        >
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Student portal support</p>
+              <h2>Student records</h2>
+              <p>Find or create a student record using their matric or registration number.</p>
+            </div>
+          </div>
+          <form id="student-lookup-form" class="staff-student-lookup">
+            <label class="field-label" for="student-lookup-matric">
+              Matric or registration number
+              <input
+                id="student-lookup-matric"
+                name="matricNumber"
+                maxlength="40"
+                autocomplete="off"
+                required
+              />
+            </label>
+            <button class="button button-primary" type="submit">Find student</button>
+          </form>
+          <p id="student-lookup-message" class="field-help" role="status" aria-live="polite"></p>
+          <form id="student-record-form" class="staff-create-admin" hidden>
+            <h3 id="student-record-heading">Student details</h3>
+            <label class="field-label" for="student-record-matric">
+              Matric or registration number
+              <input id="student-record-matric" name="matricNumber" readonly required />
+            </label>
+            <div class="staff-admin-form-grid">
+              <label class="field-label" for="student-record-name">
+                Full name
+                <input id="student-record-name" name="fullName" maxlength="160" required />
+              </label>
+              <label class="field-label" for="student-record-department">
+                Department
+                <input id="student-record-department" name="department" maxlength="160" required />
+              </label>
+              <label class="field-label" for="student-record-email">
+                Email
+                <input id="student-record-email" name="email" type="email" maxlength="254" />
+              </label>
+              <label class="field-label" for="student-record-phone">
+                Phone
+                <input id="student-record-phone" name="phone" type="tel" maxlength="40" />
+              </label>
+            </div>
+            <button class="button button-primary" type="submit">Save student record</button>
+          </form>
+        </section>
+        <section class="case-panel staff-admin-management">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Account access</p>
+              <h2>Admin accounts</h2>
+              <p>Each account can review reports and create other admins.</p>
+            </div>
+          </div>
+          <div id="staff-admin-list" class="staff-admin-list"></div>
+          <form id="create-admin-form" class="staff-create-admin">
+            <h3>Create an admin account</h3>
+            <div class="staff-admin-form-grid">
+              <label class="field-label" for="new-admin-username">
+                Username
+                <input
+                  id="new-admin-username"
+                  name="username"
+                  type="text"
+                  minlength="3"
+                  maxlength="40"
+                  pattern="[\w.\-]{3,40}"
+                  autocomplete="off"
+                  required
+                />
+              </label>
+              <label class="field-label" for="new-admin-password">
+                Password
+                <input
+                  id="new-admin-password"
+                  name="password"
+                  type="password"
+                  minlength="12"
+                  maxlength="200"
+                  autocomplete="new-password"
+                  required
+                />
+              </label>
+              <label class="field-label" for="new-admin-password-confirm">
+                Confirm password
+                <input
+                  id="new-admin-password-confirm"
+                  name="password-confirm"
+                  type="password"
+                  minlength="12"
+                  maxlength="200"
+                  autocomplete="new-password"
+                  required
+                />
+              </label>
+            </div>
+            <p class="field-help">
+              Usernames allow letters, numbers, dots, underscores, and hyphens.
+              Passwords must be at least 12 characters.
+            </p>
+            <button class="button button-primary" type="submit">
+              Create admin account
+            </button>
+            <p
+              id="create-admin-message"
+              class="field-help"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <a class="brand brand-footer" href="index.html">
+            <span class="brand-mark" aria-hidden="true">F</span>
+            <span><b>SafeCampus</b><small>FOUNTAIN UNIVERSITY OSOGBO</small></span>
+          </a>
+        </div>
+        <div>
+          <h2>Staff tools</h2>
+          <a href="staff.html">Report queue</a>
+          <a href="staff-profile.html">Staff profile</a>
+        </div>
+        <div>
+          <h2>Important</h2>
+          <p>your safety is our priority.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Fountain University Osogbo</span>
+      </div>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>

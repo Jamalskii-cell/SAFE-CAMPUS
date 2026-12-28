@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ed" />
+    <title>Staff report review · SafeCampus</title>
+    <meta name="description" content="Local staff portal for reviewing test reports in the SafeCampus development prototype. Do not use real student information." />
+    <!-- Replace localhost Open Graph URLs with approved production HTTPS URLs before launch. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SafeCampus" />
+    <meta property="og:locale" content="en_NG" />
+    <meta property="og:title" content="Staff report review · SafeCampus" />
+    <meta property="og:description" content="Local staff portal for reviewing test reports in the SafeCampus development prototype. Do not use real student information." />
+    <meta property="og:url" content="http://localhost/SafeCampus/staff.html" />
+    <meta property="og:image" content="http://localhost/SafeCampus/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SafeCampus at Fountain University Osogbo: reporting, tracking, and support" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Staff report review · SafeCampus" />
+    <meta name="twitter:description" content="Local staff portal for reviewing test reports in the SafeCampus development prototype. Do not use real student information." />
+    <meta name="twitter:image" content="http://localhost/SafeCampus/social-preview.png" />
+    <meta name="twitter:image:alt" content="SafeCampus at Fountain University Osogbo: reporting, tracking, and support" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="staff">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="SafeCampus home"
+        ><span class="brand-mark" aria-hidden="true">F</span
+        ><span
+          ><b>SafeCampus</b><small>FOUNTAIN UNIVERSITY OSOGBO</small></span
+        ></a
+      ><button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        Menu
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a href="index.html" data-nav="home">Home</a
+        ><a href="report.html" data-nav="report">Report an incident</a
+        ><a href="track.html" data-nav="track">Track a report</a
+        ><a href="support.html" data-nav="support">Get support</a
+        ><a class="nav-staff" href="staff.html" data-nav="staff"
+          >Staff portal</a
+        ><a id="staff-profile-link" href="staff-profile.html" data-nav="staff-profile" hidden
+          >Staff profile</a
+        ><a
+          id="staff-student-records-link"
+          href="staff-profile.html#student-records"
+          data-nav="student-records"
+          hidden
+          >Student records</a
+        ><button id="staff-logout" class="nav-logout" type="button" hidden
+          >Sign out</button
+        >
+      </nav>
+    </header>
+    <main class="staff-main wrap">
+      <div class="staff-heading">
+        <div>
+          <p class="eyebrow">Fountain University Osogbo · Staff access</p>
+          <h1>Report <em>review.</em></h1>
+          <p>Staff workspace for receiving and reviewing student reports.</p>
+        </div>
+        <span class="staff-badge">LOCAL STAFF PORTAL</span>
+      </div>
+      <section id="staff-login-panel" class="case-panel staff-login">
+        <h2>Staff sign in</h2>
+        <p>Sign in to review student reports and manage local admin accounts.</p>
+        <form id="staff-login-form">
+          <label class="field-label" for="staff-username">Username</label>
+          <input
+            id="staff-username"
+            type="text"
+            name="username"
+            autocomplete="username"
+            required
+          />
+          <label class="field-label" for="staff-password">Password</label>
+          <input
+            id="staff-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+          <button class="button button-primary" type="submit">Sign in</button>
+          <p
+            id="staff-login-message"
+            class="field-help"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+      <section id="staff-setup-panel" class="case-panel staff-login" hidden>
+        <p class="eyebrow">First-time setup</p>
+        <h2>Create the first admin</h2>
+        <p>
+          No admin accounts exist yet. Create the first account to secure this
+          local staff portal.
+        </p>
+        <form id="staff-setup-form">
+          <label class="field-label" for="first-admin-username">Admin username</label>
+          <input
+            id="first-admin-username"
+            name="username"
+            type="text"
+            minlength="3"
+            maxlength="40"
+            pattern="[\w.\-]{3,40}"
+            autocomplete="username"
+            required
+          />
+          <p class="field-help">3–40 letters, numbers, dots, underscores, or hyphens.</p>
+          <label class="field-label" for="first-admin-password">Password</label>
+          <input
+            id="first-admin-password"
+            name="password"
+            type="password"
+            minlength="12"
+            maxlength="200"
+            autocomplete="new-password"
+            required
+          />
+          <label class="field-label" for="first-admin-password-confirm">
+            Confirm password
+          </label>
+          <input
+            id="first-admin-password-confirm"
+            name="password-confirm"
+            type="password"
+            minlength="12"
+            maxlength="200"
+            autocomplete="new-password"
+            required
+          />
+          <button class="button button-primary" type="submit">
+            Create first admin
+          </button>
+          <p
+            id="staff-setup-message"
+            class="field-help"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+      <section id="staff-dashboard" hidden>
+        <div class="staff-dashboard-heading">
+          <div>
+            <p class="eyebrow">Staff workspace</p>
+            <h2>Case overview</h2>
+            <p>Review incoming reports and record the next status.</p>
+          </div>
+        </div>
+        <section class="metric-grid">
+          <article>
+            <span>Awaiting review</span><b id="count-received">0</b>
+            <small>Received</small>
+          </article>
+          <article>
+            <span>In progress</span><b id="count-review">0</b>
+            <small>In review</small>
+          </article>
+          <article>
+            <span>Support follow-up</span><b id="count-support">0</b>
+            <small>Support offered</small>
+          </article>
+          <article>
+            <span>Reports</span><b id="count-total">0</b>
+            <small>Stored on this computer</small>
+          </article>
+        </section>
+        <section class="case-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Report queue</h2>
+              <p>Full report details are available to signed-in staff.</p>
+            </div>
+            <span id="staff-report-count" class="staff-report-count"></span>
+          </div>
+          <div class="staff-queue-controls">
+            <label>
+              <span>Search reports</span>
+              <input
+                id="staff-search"
+                type="search"
+                placeholder="Reference or incident type"
+              />
+            </label>
+            <label>
+              <span>Filter status</span>
+              <select id="staff-status-filter">
+                <option value="all">All statuses</option>
+                <option value="Received">Received</option>
+                <option value="In review">In review</option>
+                <option value="Support offered">Support offered</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </label>
+          </div>
+          <p id="staff-load-message" class="field-help" role="status"></p>
+          <div id="staff-report-list" class="staff-report-list"></div>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <a class="brand brand-footer" href="index.html"
+            ><span class="brand-mark">F</span
+            ><span
+              ><b>SafeCampus</b><small>FOUNTAIN UNIVERSITY OSOGBO</small></span
+            ></a
+          >
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <a href="index.html">Student home</a>
+          <a href="report.html">Report an incident</a>
+          <a href="support.html">Support services</a>
+        </div>
+        <div>
+          
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Fountain University Osogbo</span>
+        <span> DON'T BE AFRAID TO SPEAK UP </span>
+      </div>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>
